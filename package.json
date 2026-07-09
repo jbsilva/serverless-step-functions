@@ -1,8 +1,11 @@
 {
-  "name": "serverless-step-functions",
-  "version": "3.30.0",
-  "description": "The module is AWS Step Functions plugin for Serverless Framework",
+  "name": "@jbsilva/serverless-step-functions",
+  "version": "3.31.0",
+  "description": "Fork of serverless-step-functions with osls v4 support (provider.request migrated to AWS SDK v3). Temporary until upstream adds osls v4 support.",
   "main": "lib/index.js",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "mocha \"lib/**/*.test.js\"",
     "coverage": "c8 --reporter=text --reporter=lcov npm test",
@@ -12,7 +15,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/serverless-operations/serverless-step-functions.git"
+    "url": "git+https://github.com/jbsilva/serverless-step-functions.git"
   },
   "keywords": [
     "serverless"
@@ -41,6 +44,8 @@
     "sinon": "^12.0.1"
   },
   "dependencies": {
+    "@aws-sdk/client-cloudformation": "^3.700.0",
+    "@aws-sdk/client-sfn": "^3.700.0",
     "@osls/compose": "^1.4.0",
     "asl-validator": "^3.11.0",
     "bluebird": "^3.4.0",
@@ -49,7 +54,16 @@
     "lodash": "^4.17.11"
   },
   "peerDependencies": {
+    "osls": ">=4",
     "serverless": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "osls": {
+      "optional": true
+    },
+    "serverless": {
+      "optional": true
+    }
   },
   "overrides": {
     "file-type": "17.1.3",
